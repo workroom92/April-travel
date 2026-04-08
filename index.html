@@ -1,0 +1,803 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0">
+<title>울산·경주 여행 일정 🐋</title>
+<link href="https://fonts.googleapis.com/css2?family=Nanum+Myeongjo:wght@400;700;800&family=Pretendard:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --ocean-deep: #0a1628;
+    --ocean-mid: #0d2444;
+    --ocean-surface: #103060;
+    --wave-blue: #1a5276;
+    --teal: #148f77;
+    --sky: #5dade2;
+    --foam: #d6eaf8;
+    --sand: #fdebd0;
+    --gold: #f39c12;
+    --coral: #e8735a;
+    --white: #f0f6ff;
+    --text-primary: #eaf4ff;
+    --text-secondary: #8ab4cc;
+    --card-bg: rgba(255,255,255,0.06);
+    --card-border: rgba(93,173,226,0.2);
+    --radius: 16px;
+  }
+
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+
+  body {
+    font-family: 'Pretendard', -apple-system, sans-serif;
+    background: var(--ocean-deep);
+    color: var(--text-primary);
+    min-height: 100vh;
+    overflow-x: hidden;
+  }
+
+  /* ── 배경 파도 ── */
+  body::before {
+    content: '';
+    position: fixed;
+    top: 0; left: 0; right: 0; bottom: 0;
+    background:
+      radial-gradient(ellipse at 20% 0%, rgba(26,82,118,0.5) 0%, transparent 60%),
+      radial-gradient(ellipse at 80% 100%, rgba(20,143,119,0.25) 0%, transparent 60%),
+      radial-gradient(ellipse at 50% 50%, rgba(10,22,40,1) 0%, transparent 100%);
+    pointer-events: none;
+    z-index: 0;
+  }
+
+  .container {
+    max-width: 480px;
+    margin: 0 auto;
+    padding: 0 0 40px;
+    position: relative;
+    z-index: 1;
+  }
+
+  /* ── 헤더 ── */
+  .hero {
+    padding: 48px 24px 32px;
+    text-align: center;
+    position: relative;
+  }
+
+  .hero-eyebrow {
+    font-family: 'Pretendard', sans-serif;
+    font-size: 11px;
+    font-weight: 600;
+    letter-spacing: 3px;
+    text-transform: uppercase;
+    color: var(--sky);
+    margin-bottom: 12px;
+    opacity: 0.8;
+  }
+
+  .hero-title {
+    font-family: 'Nanum Myeongjo', serif;
+    font-size: 32px;
+    font-weight: 800;
+    line-height: 1.2;
+    color: var(--white);
+    margin-bottom: 8px;
+  }
+
+  .hero-title .whale {
+    display: inline-block;
+    animation: float 3s ease-in-out infinite;
+  }
+
+  @keyframes float {
+    0%, 100% { transform: translateY(0); }
+    50% { transform: translateY(-6px); }
+  }
+
+  .hero-subtitle {
+    font-size: 13px;
+    color: var(--text-secondary);
+    font-weight: 300;
+    letter-spacing: 0.5px;
+  }
+
+  .hero-dates {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    margin-top: 16px;
+    background: rgba(93,173,226,0.12);
+    border: 1px solid var(--card-border);
+    border-radius: 20px;
+    padding: 6px 16px;
+    font-size: 12px;
+    color: var(--foam);
+    font-weight: 500;
+  }
+
+  /* ── 날씨 카드 ── */
+  .weather-card {
+    margin: 0 16px 24px;
+    background: linear-gradient(135deg, rgba(26,82,118,0.6), rgba(10,30,60,0.8));
+    border: 1px solid rgba(93,173,226,0.3);
+    border-radius: var(--radius);
+    padding: 20px;
+    backdrop-filter: blur(12px);
+    -webkit-backdrop-filter: blur(12px);
+    position: relative;
+    overflow: hidden;
+  }
+
+  .weather-card::before {
+    content: '';
+    position: absolute;
+    top: -30px; right: -30px;
+    width: 120px; height: 120px;
+    background: radial-gradient(circle, rgba(93,173,226,0.15), transparent 70%);
+    pointer-events: none;
+  }
+
+  .weather-header {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    margin-bottom: 16px;
+  }
+
+  .weather-location {
+    display: flex;
+    align-items: center;
+    gap: 6px;
+    font-size: 13px;
+    font-weight: 600;
+    color: var(--foam);
+  }
+
+  .weather-location-dot {
+    width: 6px; height: 6px;
+    background: var(--sky);
+    border-radius: 50%;
+    animation: pulse 2s ease-in-out infinite;
+  }
+
+  @keyframes pulse {
+    0%, 100% { opacity: 1; transform: scale(1); }
+    50% { opacity: 0.5; transform: scale(1.4); }
+  }
+
+  .weather-updated {
+    font-size: 10px;
+    color: var(--text-secondary);
+  }
+
+  .weather-main {
+    display: flex;
+    align-items: center;
+    gap: 16px;
+    margin-bottom: 16px;
+  }
+
+  .weather-icon-wrap {
+    font-size: 52px;
+    line-height: 1;
+    filter: drop-shadow(0 2px 8px rgba(93,173,226,0.4));
+  }
+
+  .weather-temp-wrap {}
+
+  .weather-temp {
+    font-family: 'Nanum Myeongjo', serif;
+    font-size: 48px;
+    font-weight: 700;
+    color: var(--white);
+    line-height: 1;
+  }
+
+  .weather-desc {
+    font-size: 13px;
+    color: var(--text-secondary);
+    margin-top: 4px;
+  }
+
+  .weather-details {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 8px;
+  }
+
+  .weather-detail-item {
+    background: rgba(255,255,255,0.06);
+    border-radius: 10px;
+    padding: 10px 8px;
+    text-align: center;
+  }
+
+  .weather-detail-label {
+    font-size: 10px;
+    color: var(--text-secondary);
+    margin-bottom: 4px;
+    letter-spacing: 0.5px;
+  }
+
+  .weather-detail-value {
+    font-size: 14px;
+    font-weight: 600;
+    color: var(--foam);
+  }
+
+  .weather-forecast {
+    display: flex;
+    gap: 8px;
+    margin-top: 16px;
+    overflow-x: auto;
+    padding-bottom: 4px;
+    scrollbar-width: none;
+  }
+
+  .weather-forecast::-webkit-scrollbar { display: none; }
+
+  .forecast-item {
+    flex: 0 0 auto;
+    background: rgba(255,255,255,0.05);
+    border-radius: 10px;
+    padding: 10px 12px;
+    text-align: center;
+    min-width: 60px;
+  }
+
+  .forecast-time {
+    font-size: 10px;
+    color: var(--text-secondary);
+    margin-bottom: 4px;
+  }
+
+  .forecast-icon { font-size: 18px; margin-bottom: 4px; }
+
+  .forecast-temp {
+    font-size: 13px;
+    font-weight: 600;
+    color: var(--foam);
+  }
+
+  .weather-error {
+    text-align: center;
+    color: var(--text-secondary);
+    font-size: 13px;
+    padding: 10px;
+  }
+
+  /* ── 데이 섹션 ── */
+  .day-section {
+    margin: 0 16px 24px;
+  }
+
+  .day-header {
+    display: flex;
+    align-items: flex-start;
+    gap: 14px;
+    margin-bottom: 16px;
+    padding: 0 4px;
+  }
+
+  .day-badge {
+    flex-shrink: 0;
+    width: 52px;
+    height: 52px;
+    border-radius: 14px;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    font-weight: 700;
+    line-height: 1;
+  }
+
+  .day-badge.day1 {
+    background: linear-gradient(135deg, var(--ocean-surface), var(--wave-blue));
+    border: 1px solid rgba(93,173,226,0.4);
+  }
+
+  .day-badge.day2 {
+    background: linear-gradient(135deg, #2c3e50, #4a235a);
+    border: 1px solid rgba(155,89,182,0.4);
+  }
+
+  .day-badge-month {
+    font-size: 9px;
+    font-weight: 500;
+    color: var(--text-secondary);
+    letter-spacing: 1px;
+    text-transform: uppercase;
+  }
+
+  .day-badge-date {
+    font-family: 'Nanum Myeongjo', serif;
+    font-size: 22px;
+    color: var(--white);
+  }
+
+  .day-badge-dow {
+    font-size: 9px;
+    color: var(--text-secondary);
+    font-weight: 500;
+  }
+
+  .day-meta {}
+
+  .day-title {
+    font-family: 'Nanum Myeongjo', serif;
+    font-size: 18px;
+    font-weight: 700;
+    color: var(--white);
+    line-height: 1.3;
+    margin-bottom: 5px;
+  }
+
+  .day-note {
+    font-size: 11.5px;
+    color: var(--text-secondary);
+    line-height: 1.5;
+    font-weight: 300;
+  }
+
+  /* ── 타임라인 ── */
+  .timeline {
+    position: relative;
+    padding-left: 24px;
+  }
+
+  .timeline::before {
+    content: '';
+    position: absolute;
+    left: 7px; top: 8px; bottom: 8px;
+    width: 1px;
+    background: linear-gradient(to bottom, rgba(93,173,226,0.5), rgba(93,173,226,0.1));
+  }
+
+  .timeline-item {
+    position: relative;
+    margin-bottom: 12px;
+    opacity: 0;
+    transform: translateY(10px);
+    animation: fadeUp 0.4s ease forwards;
+  }
+
+  @keyframes fadeUp {
+    to { opacity: 1; transform: translateY(0); }
+  }
+
+  .timeline-item:nth-child(1) { animation-delay: 0.1s; }
+  .timeline-item:nth-child(2) { animation-delay: 0.2s; }
+  .timeline-item:nth-child(3) { animation-delay: 0.3s; }
+  .timeline-item:nth-child(4) { animation-delay: 0.4s; }
+  .timeline-item:nth-child(5) { animation-delay: 0.5s; }
+  .timeline-item:nth-child(6) { animation-delay: 0.6s; }
+
+  .timeline-dot {
+    position: absolute;
+    left: -20px; top: 14px;
+    width: 10px; height: 10px;
+    border-radius: 50%;
+    border: 2px solid var(--sky);
+    background: var(--ocean-deep);
+  }
+
+  .timeline-item.highlight .timeline-dot {
+    background: var(--gold);
+    border-color: var(--gold);
+    box-shadow: 0 0 10px rgba(243,156,18,0.6);
+  }
+
+  .event-card {
+    background: var(--card-bg);
+    border: 1px solid var(--card-border);
+    border-radius: 14px;
+    padding: 14px 16px;
+    backdrop-filter: blur(8px);
+    -webkit-backdrop-filter: blur(8px);
+    transition: transform 0.2s, border-color 0.2s;
+  }
+
+  .event-card:active {
+    transform: scale(0.98);
+    border-color: rgba(93,173,226,0.4);
+  }
+
+  .timeline-item.highlight .event-card {
+    background: linear-gradient(135deg, rgba(243,156,18,0.1), rgba(232,115,90,0.06));
+    border-color: rgba(243,156,18,0.35);
+  }
+
+  .event-time {
+    font-size: 11px;
+    font-weight: 600;
+    color: var(--sky);
+    letter-spacing: 0.5px;
+    margin-bottom: 5px;
+    display: flex;
+    align-items: center;
+    gap: 6px;
+  }
+
+  .timeline-item.highlight .event-time {
+    color: var(--gold);
+  }
+
+  .event-time-badge {
+    background: rgba(93,173,226,0.15);
+    border-radius: 4px;
+    padding: 2px 6px;
+    font-size: 10px;
+  }
+
+  .timeline-item.highlight .event-time-badge {
+    background: rgba(243,156,18,0.2);
+    color: var(--gold);
+  }
+
+  .event-title {
+    font-size: 15px;
+    font-weight: 700;
+    color: var(--white);
+    margin-bottom: 6px;
+    line-height: 1.3;
+  }
+
+  .event-desc {
+    font-size: 12.5px;
+    color: var(--text-secondary);
+    line-height: 1.65;
+    font-weight: 300;
+  }
+
+  .event-emoji {
+    font-size: 13px;
+    margin-right: 3px;
+  }
+
+  /* ── 구분선 ── */
+  .divider {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    margin: 28px 16px;
+  }
+
+  .divider-line {
+    flex: 1;
+    height: 1px;
+    background: linear-gradient(to right, transparent, rgba(93,173,226,0.3), transparent);
+  }
+
+  .divider-icon {
+    font-size: 18px;
+    opacity: 0.6;
+  }
+
+  /* ── 꼬리말 ── */
+  .footer {
+    text-align: center;
+    padding: 0 24px 16px;
+    color: var(--text-secondary);
+    font-size: 11px;
+    font-weight: 300;
+    line-height: 2;
+  }
+
+  .footer-heart {
+    color: var(--coral);
+    animation: heartbeat 1.5s ease-in-out infinite;
+    display: inline-block;
+  }
+
+  @keyframes heartbeat {
+    0%, 100% { transform: scale(1); }
+    14% { transform: scale(1.2); }
+    28% { transform: scale(1); }
+    42% { transform: scale(1.15); }
+    70% { transform: scale(1); }
+  }
+</style>
+</head>
+<body>
+<div class="container">
+
+  <!-- Hero -->
+  <div class="hero">
+    <div class="hero-eyebrow">Family Travel</div>
+    <div class="hero-title">
+      울산·경주 여행<br>
+      <span class="whale">🐋</span>
+    </div>
+    <div class="hero-subtitle">Andy · 아내 · 라라의 2박 3일</div>
+    <div class="hero-dates">
+      📅 2025년 4월 10일 (토) — 11일 (일)
+    </div>
+  </div>
+
+  <!-- 날씨 -->
+  <div class="weather-card" id="weatherCard">
+    <div class="weather-header">
+      <div class="weather-location">
+        <div class="weather-location-dot"></div>
+        울산광역시 실시간 날씨
+      </div>
+      <div class="weather-updated" id="weatherUpdated">로딩 중...</div>
+    </div>
+    <div id="weatherContent">
+      <div class="weather-error">🌊 날씨 정보를 불러오는 중입니다...</div>
+    </div>
+  </div>
+
+  <!-- Day 1 -->
+  <div class="day-section">
+    <div class="day-header">
+      <div class="day-badge day1">
+        <span class="day-badge-month">APR</span>
+        <span class="day-badge-date">10</span>
+        <span class="day-badge-dow">SAT</span>
+      </div>
+      <div class="day-meta">
+        <div class="day-title">고래와 바다,<br>그리고 드라이브</div>
+        <div class="day-note">승선 최소 30분~1시간 전 장생포항 도착 권장</div>
+      </div>
+    </div>
+
+    <div class="timeline">
+
+      <div class="timeline-item">
+        <div class="timeline-dot"></div>
+        <div class="event-card">
+          <div class="event-time">
+            <span class="event-time-badge">09:00 — 11:30</span>
+          </div>
+          <div class="event-title">🌊 대왕암공원 & 출렁다리</div>
+          <div class="event-desc">라한호텔 울산 바로 옆. 출렁다리를 건너고 기암괴석이 장관인 대왕암까지 산책. <strong style="color:var(--foam)">미르놀이터</strong>에서 라라도 신나게!</div>
+        </div>
+      </div>
+
+      <div class="timeline-item">
+        <div class="timeline-dot"></div>
+        <div class="event-card">
+          <div class="event-time">
+            <span class="event-time-badge">11:30 — 12:30</span>
+          </div>
+          <div class="event-title">🌉 울산대교 드라이브</div>
+          <div class="event-desc">동구 → 남구 장생포 이동. 탁 트인 바다 전망을 즐기며 기분 좋게 드라이브!</div>
+        </div>
+      </div>
+
+      <div class="timeline-item">
+        <div class="timeline-dot"></div>
+        <div class="event-card">
+          <div class="event-time">
+            <span class="event-time-badge">12:30 — 13:30</span>
+          </div>
+          <div class="event-title">🍽️ 장생포 점심 식사</div>
+          <div class="event-desc">고래박물관 근처 식당가. 생선구이·한식으로 든든히 먹고 승선 준비!</div>
+        </div>
+      </div>
+
+      <div class="timeline-item highlight">
+        <div class="timeline-dot"></div>
+        <div class="event-card">
+          <div class="event-time">
+            <span class="event-time-badge">14:00 — 17:00</span>
+            ⭐ 예약 완료
+          </div>
+          <div class="event-title">🐋 고래바다여행선</div>
+          <div class="event-desc">이번 여행의 하이라이트! 약 3시간 동안 울산 앞바다를 돌며 고래를 찾아보는 특별한 경험. <strong style="color:var(--gold)">겉옷 필수 챙기기!</strong></div>
+        </div>
+      </div>
+
+      <div class="timeline-item">
+        <div class="timeline-dot"></div>
+        <div class="event-card">
+          <div class="event-time">
+            <span class="event-time-badge">18:00 — 20:00</span>
+          </div>
+          <div class="event-title">🐟 일산해수욕장 회 센터</div>
+          <div class="event-desc">숙소가 있는 동구로 복귀. 일산수산물판매소 또는 인근 횟집에서 신선한 회로 하루 마무리.</div>
+        </div>
+      </div>
+
+    </div>
+  </div>
+
+  <!-- 구분선 -->
+  <div class="divider">
+    <div class="divider-line"></div>
+    <div class="divider-icon">🌙</div>
+    <div class="divider-line"></div>
+  </div>
+
+  <!-- Day 2 -->
+  <div class="day-section">
+    <div class="day-header">
+      <div class="day-badge day2">
+        <span class="day-badge-month">APR</span>
+        <span class="day-badge-date">11</span>
+        <span class="day-badge-dow">SUN</span>
+      </div>
+      <div class="day-meta">
+        <div class="day-title">경주의 정취와<br>석굴암</div>
+        <div class="day-note">일찍 서두르는 것이 일요일 오후 혼잡 회피 비결</div>
+      </div>
+    </div>
+
+    <div class="timeline">
+
+      <div class="timeline-item">
+        <div class="timeline-dot"></div>
+        <div class="event-card">
+          <div class="event-time">
+            <span class="event-time-badge">08:30 — 10:00</span>
+          </div>
+          <div class="event-title">🚗 울산 → 석굴암 이동</div>
+          <div class="event-desc">토함산 석굴암까지 약 1시간. 꼬불꼬불한 산길 드라이브, 안전 운전 유의!</div>
+        </div>
+      </div>
+
+      <div class="timeline-item highlight">
+        <div class="timeline-dot"></div>
+        <div class="event-card">
+          <div class="event-time">
+            <span class="event-time-badge">10:00 — 11:30</span>
+          </div>
+          <div class="event-title">🗿 석굴암 관람</div>
+          <div class="event-desc">신비로운 석굴암을 직접 만나는 시간. 입구에서 석굴암까지 이어지는 산책로도 공기가 정말 좋아요.</div>
+        </div>
+      </div>
+
+      <div class="timeline-item">
+        <div class="timeline-dot"></div>
+        <div class="event-card">
+          <div class="event-time">
+            <span class="event-time-badge">11:30 — 13:00</span>
+          </div>
+          <div class="event-title">🏛️ 불국사 관람</div>
+          <div class="event-desc">석굴암 바로 아래 위치. 다보탑·석가탑을 배경으로 라라의 기념사진도 찍어요!</div>
+        </div>
+      </div>
+
+      <div class="timeline-item">
+        <div class="timeline-dot"></div>
+        <div class="event-card">
+          <div class="event-time">
+            <span class="event-time-badge">13:30 — 15:30</span>
+          </div>
+          <div class="event-title">☕ 점심 & 황리단길</div>
+          <div class="event-desc">시내 이동 후 점심 식사. 황리단길 한옥 카페에서 커피 한 잔의 여유, 라라에겐 <strong style="color:var(--foam)">십원빵</strong> 간식!</div>
+        </div>
+      </div>
+
+      <div class="timeline-item">
+        <div class="timeline-dot"></div>
+        <div class="event-card">
+          <div class="event-time">
+            <span class="event-time-badge">15:30 — 17:30</span>
+          </div>
+          <div class="event-title">🌸 대릉원 & 첨성대 산책</div>
+          <div class="event-desc">고즈넉한 고분군 사이를 천천히 산책. 4월의 경주는 어디를 보아도 그림 같아요.</div>
+        </div>
+      </div>
+
+      <div class="timeline-item">
+        <div class="timeline-dot"></div>
+        <div class="event-card">
+          <div class="event-time">
+            <span class="event-time-badge">18:00</span>
+          </div>
+          <div class="event-title">🏠 경주에서 집으로 출발</div>
+          <div class="event-desc">알찬 여행을 마치고 안전하게 귀가! 좋은 추억을 가득 담아서 🙏</div>
+        </div>
+      </div>
+
+    </div>
+  </div>
+
+  <!-- Footer -->
+  <div class="footer">
+    Andy · 아내 · 라라<br>
+    만들어진 추억은 영원히 <span class="footer-heart">♥</span>
+  </div>
+
+</div>
+
+<script>
+async function loadWeather() {
+  const el = document.getElementById('weatherContent');
+  const updatedEl = document.getElementById('weatherUpdated');
+
+  try {
+    const now = new Date();
+    const dateStr = `${now.getFullYear()}년 ${now.getMonth()+1}월 ${now.getDate()}일`;
+
+    const res = await fetch("https://api.anthropic.com/v1/messages", {
+      method: "POST",
+      headers: { "Content-Type": "application/json" },
+      body: JSON.stringify({
+        model: "claude-sonnet-4-20250514",
+        max_tokens: 1000,
+        tools: [{ type: "web_search_20250305", name: "web_search" }],
+        system: `You are a weather data assistant. Always respond with ONLY a valid JSON object, no other text, no markdown fences.`,
+        messages: [{
+          role: "user",
+          content: `Search for the current weather in Ulsan, South Korea right now (${dateStr}). Return ONLY this JSON structure with no extra text:
+{
+  "temp": <number in Celsius>,
+  "feelsLike": <number in Celsius>,
+  "humidity": <number percent>,
+  "wind": <number km/h>,
+  "desc": "<Korean weather description like 맑음/구름조금/흐림/비/눈>",
+  "icon": "<single weather emoji>",
+  "forecast": [
+    {"time": "지금", "icon": "<emoji>", "temp": <number>},
+    {"time": "3시간후", "icon": "<emoji>", "temp": <number>},
+    {"time": "6시간후", "icon": "<emoji>", "temp": <number>},
+    {"time": "9시간후", "icon": "<emoji>", "temp": <number>}
+  ]
+}`
+        }]
+      })
+    });
+
+    if (!res.ok) throw new Error(`HTTP ${res.status}`);
+    const data = await res.json();
+
+    const rawText = data.content
+      .filter(b => b.type === 'text')
+      .map(b => b.text)
+      .join('');
+
+    const clean = rawText.replace(/```json|```/g, '').trim();
+    const w = JSON.parse(clean);
+
+    let forecastHTML = '';
+    (w.forecast || []).forEach(f => {
+      forecastHTML += `
+        <div class="forecast-item">
+          <div class="forecast-time">${f.time}</div>
+          <div class="forecast-icon">${f.icon}</div>
+          <div class="forecast-temp">${Math.round(f.temp)}°</div>
+        </div>`;
+    });
+
+    el.innerHTML = `
+      <div class="weather-main">
+        <div class="weather-icon-wrap">${w.icon}</div>
+        <div class="weather-temp-wrap">
+          <div class="weather-temp">${Math.round(w.temp)}°</div>
+          <div class="weather-desc">${w.desc} · 체감 ${Math.round(w.feelsLike)}°</div>
+        </div>
+      </div>
+      <div class="weather-details">
+        <div class="weather-detail-item">
+          <div class="weather-detail-label">습도</div>
+          <div class="weather-detail-value">${w.humidity}%</div>
+        </div>
+        <div class="weather-detail-item">
+          <div class="weather-detail-label">풍속</div>
+          <div class="weather-detail-value">${Math.round(w.wind)}<small style="font-size:10px">km/h</small></div>
+        </div>
+        <div class="weather-detail-item">
+          <div class="weather-detail-label">여행일</div>
+          <div class="weather-detail-value" style="font-size:11px">4월10~11일</div>
+        </div>
+      </div>
+      ${forecastHTML ? `<div class="weather-forecast">${forecastHTML}</div>` : ''}
+    `;
+
+    updatedEl.textContent = `${now.getHours()}:${String(now.getMinutes()).padStart(2,'0')} 업데이트`;
+
+  } catch(e) {
+    console.error(e);
+    el.innerHTML = `<div class="weather-error">⚠️ 날씨 정보를 불러올 수 없습니다.<br><small>${e.message}</small></div>`;
+    updatedEl.textContent = '';
+  }
+}
+
+loadWeather();
+setInterval(loadWeather, 15 * 60 * 1000); // 15분마다 자동 갱신
+</script>
+</body>
+</html>
